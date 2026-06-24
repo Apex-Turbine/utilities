@@ -254,7 +254,7 @@ class DxdbReader:
             ]
             return records
         except sqlite3.Error as e:
-            print(f"✗ Failed to query records: {e}")
+            print(f"X Failed to query records: {e}")
             return []
     
     def get_all_datapoints(self) -> List[Datapoint]:
@@ -355,7 +355,7 @@ class DxdbReader:
             if value is not None:
                 samples.append(DataSample(timestamp=data_row.starttime, value=value))
                 
-        elif message_type_str == "VECTOR":
+        elif message_type_str in ("VECTOR", "POINT2D", "POINT3D"):
             # Multiple samples
             samples = self._parse_vector_values(
                 data_row.data_blob, 
